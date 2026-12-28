@@ -9,7 +9,7 @@ surgical validated patches, verified repair, patch memory.
 ## Quick start
 
 ```sh
-cargo build --release        # or: cargo install --path .
+cargo build --release        # or: cargo install --path . 
 ./target/release/selfheal doctor --json
 ./target/release/selfheal init --seed
 ./target/release/selfheal run --agent demo --tool upper_text --args '{"text":"hi"}' --json
