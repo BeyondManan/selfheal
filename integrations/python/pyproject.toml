@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "selfheal-integrations"
+version = "1.1.0"
+description = "Selfheal adapters for agent frameworks (Pydantic AI, LangGraph, CrewAI, AutoGen, ADK, Semantic Kernel, Agno, LlamaIndex, OpenAI Agents, Claude Agent SDK)."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+# Core client is stdlib-only. Frameworks are optional extras, imported lazily.
+[project.optional-dependencies]
+pydantic-ai = ["pydantic-ai"]
+openai-agents = ["openai-agents"]
+langchain = ["langchain-core", "langchain-mcp-adapters"]
+crewai = ["crewai"]
+autogen = ["autogen-ext", "autogen-agentchat"]
+google-adk = ["google-adk", "mcp"]
+semantic-kernel = ["semantic-kernel"]
+agno = ["agno"]
+llamaindex = ["llama-index-core", "llama-index-tools-mcp"]
+all-frameworks = [
+  "pydantic-ai", "openai-agents", "langchain-core", "langchain-mcp-adapters",
+  "crewai", "autogen-ext", "autogen-agentchat", "google-adk", "mcp",
+  "semantic-kernel", "agno", "llama-index-core", "llama-index-tools-mcp",
+]
+
+[tool.setuptools.packages.find]
+include = ["selfheal*"]
+
+[tool.setuptools.package-data]
+selfheal = ["skills/selfheal/SKILL.md", "skills/selfheal/references/*.md"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.mypy]
+ignore_missing_imports = true
