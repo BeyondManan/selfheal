@@ -7,11 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
       - uses: dtolnay/rust-toolchain@stable
-
       - run: cargo build --release
       - run: cargo test
       - run: python3 tests/e2e.py
@@ -25,9 +21,6 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo build --release && cargo test
 
@@ -35,8 +28,5 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo build --release && cargo test
