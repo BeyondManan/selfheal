@@ -1,0 +1,28 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release
+      - run: cargo test
+      - run: python3 tests/e2e.py
+      - run: python3 tests/features_e2e.py
+      - run: python3 tests/harness_e2e.py
+      - run: python3 tests/frameworks_e2e.py
+      - run: python3 tests/security_e2e.py
+      - run: python3 scripts/check-sync.py ./target/release/selfheal
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release && cargo test
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release && cargo test
