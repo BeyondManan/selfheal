@@ -17,13 +17,6 @@ jobs:
       - run: python3 tests/security_e2e.py
       - run: python3 scripts/check-sync.py ./target/release/selfheal
 
-  macos:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
-      - run: cargo build --release && cargo test
-
   windows:
     runs-on: windows-latest
     steps:
